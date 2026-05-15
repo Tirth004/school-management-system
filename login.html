@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gateway | EduAdmin SaaS</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+    <div class="floating-bg">
+        <div class="shape" style="width:350px; height:350px; top:-50px; left:-50px; animation-duration: 20s;"></div>
+        <div class="shape" style="width:450px; height:450px; bottom:-100px; right:-50px; animation-duration: 25s; animation-direction: reverse;"></div>
+        <div class="shape" style="width:200px; height:200px; top:40%; left:50%; animation-duration: 15s;"></div>
+    </div>
+
+    <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem;">
+        <div class="glass-card" style="width: 100%; max-width: 450px; box-shadow: 0 40px 80px -20px rgba(0,0,0,0.5); z-index: 10; animation: fadeIn 0.8s ease-out forwards;">
+            <div style="text-align: center; margin-bottom: 2.5rem;">
+                <div style="font-size: 3.5rem; margin-bottom: 1rem; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));">🎓</div>
+                <h1 style="font-family: 'Inter'; font-weight: 800; font-size: 2.25rem; letter-spacing: -0.02em;">EduAdmin</h1>
+                <p style="opacity: 0.8; font-size: 0.875rem; font-weight:500; margin-top:0.25rem;">Enterprise School Operating System</p>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label style="color: rgba(255,255,255,0.9); font-weight:600;">System ID / Email</label>
+                    <input type="text" id="usr" class="form-control" style="background: rgba(0,0,0,0.2); border-color: rgba(255,255,255,0.1); color: white;" value="admin" required>
+                </div>
+                <div class="form-group">
+                    <div style="display:flex; justify-content:space-between; margin-bottom: 0.5rem;">
+                        <label style="color: rgba(255,255,255,0.9); font-weight:600; margin:0;">Access Key</label>
+                        <a href="#" style="color: white; font-size: 0.75rem; text-decoration: none; opacity:0.8; font-weight:500; transition:opacity 0.2s;">Recover Account</a>
+                    </div>
+                    <input type="password" id="pwd" class="form-control" style="background: rgba(0,0,0,0.2); border-color: rgba(255,255,255,0.1); color: white;" value="admin" required>
+                </div>
+                <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem; margin-top: 1.5rem;">
+                    <input type="checkbox" id="remember" checked style="accent-color: var(--primary); cursor:pointer;">
+                    <label for="remember" style="margin:0; font-size: 0.75rem; color: rgba(255,255,255,0.9); cursor:pointer;">Maintain session persistence</label>
+                </div>
+                <button type="submit" id="loginBtn" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 1rem; font-size: 1rem; margin-top: 1.5rem; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3);">Authenticate</button>
+            </form>
+            <div style="margin-top: 2rem; text-align: center; font-size: 0.75rem; opacity: 0.6; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem;">
+                System Default: <strong>admin</strong> / <strong>admin</strong>
+            </div>
+        </div>
+    </div>
+    <script src="assets/js/auth.js"></script>
+</body>
+</html>

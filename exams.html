@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Centre | EduAdmin SaaS</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- SaaS Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="avatar" style="width:32px; height:32px; margin-right:12px; font-size:1rem;">🎓</div>
+                <span>EduAdmin</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link "><span class="icon">📊</span><span class="text">Dashboard</span></a></li>
+                <li class="nav-item"><a href="students.html" class="nav-link "><span class="icon">👨‍🎓</span><span class="text">Students</span></a></li>
+                <li class="nav-item"><a href="teachers.html" class="nav-link "><span class="icon">👨‍🏫</span><span class="text">Teachers</span></a></li>
+                <li class="nav-item"><a href="classes.html" class="nav-link "><span class="icon">🏫</span><span class="text">Classes</span></a></li>
+                <li class="nav-item"><a href="attendance.html" class="nav-link "><span class="icon">📅</span><span class="text">Attendance</span></a></li>
+                <li class="nav-item"><a href="exams.html" class="nav-link active"><span class="icon">📝</span><span class="text">Exams</span></a></li>
+                <li class="nav-item"><a href="fees.html" class="nav-link "><span class="icon">💰</span><span class="text">Fees</span></a></li>
+                <li class="nav-item"><a href="timetable.html" class="nav-link "><span class="icon">🕰️</span><span class="text">Timetable</span></a></li>
+                <li class="nav-item"><a href="results.html" class="nav-link "><span class="icon">📈</span><span class="text">Results</span></a></li>
+                <li class="nav-item"><a href="notifications.html" class="nav-link "><span class="icon">🔔</span><span class="text">Notifications</span></a></li>
+            </ul>
+            <div style="border-top: 1px solid var(--border); padding-top: 0.5rem; margin-bottom: 1rem;">
+                <li class="nav-item"><a href="profile.html" class="nav-link "><span class="icon">👤</span><span class="text">Profile</span></a></li>
+                <li class="nav-item"><a href="settings.html" class="nav-link "><span class="icon">⚙️</span><span class="text">Settings</span></a></li>
+                <li class="nav-item"><a href="#" onclick="EduAdmin.logout()" class="nav-link"><span class="icon">🚪</span><span class="text">Logout</span></a></li>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div style="display:flex; align-items:center; gap:1.5rem;">
+                    <button id="sidebarToggle" class="btn btn-outline btn-icon" style="border:none; font-size:1.2rem;">☰</button>
+                    <h2 style="font-weight:600; font-size:1.25rem;">Assessment Centre</h2>
+                </div>
+                <div style="display:flex; align-items:center; gap:1.25rem;">
+                    <div style="position:relative;">
+                        <span style="position:absolute; left:1rem; top:50%; transform:translateY(-50%); opacity:0.5;">🔍</span>
+                        <input type="text" class="form-control" placeholder="Search across system..." style="border-radius:20px; padding-left:2.5rem; width:280px;">
+                    </div>
+                    <button id="themeToggle" class="btn btn-outline btn-icon" style="border:none; font-size:1.2rem;" title="Toggle Theme">🌓</button>
+                    <a href="notifications.html" style="text-decoration:none; position:relative;" class="btn btn-outline btn-icon" style="border:none;">
+                        <span style="font-size:1.2rem;">🔔</span>
+                        <span style="position:absolute; top:2px; right:2px; width:8px; height:8px; background:#EF4444; border-radius:50%;"></span>
+                    </a>
+                    <a href="profile.html" style="text-decoration:none;">
+                        <div class="avatar">A</div>
+                    </a>
+                </div>
+            </header>
+
+            <div class="content-wrapper fade-in">
+                
+    <div class="dashboard-grid">
+        <div class="card stat-card"><div class="stat-info"><h3>Upcoming Exams</h3><p>4 Active</p></div></div>
+        <div class="card stat-card"><div class="stat-info"><h3>Average Score</h3><p>76.4%</p></div></div>
+        <div class="card stat-card"><div class="stat-info"><h3>Results Declared</h3><p>12 Sets</p></div></div>
+    </div>
+    <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
+            <h3 style="font-weight:700;">Master Timetable</h3>
+            <button class="btn btn-primary" onclick="addExam()">+ Schedule New</button>
+        </div>
+        <div class="table-responsive">
+            <table>
+                <thead><tr><th>Assessment Title</th><th>Target Cohort</th><th>Discipline</th><th>Scheduled Date</th><th>Phase</th><th style="text-align:right;">Actions</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td style="font-weight:600;">Mid-Term 2026</td><td>10A</td><td><span class="badge badge-primary">Mathematics</span></td><td>May 15, 2026</td>
+                        <td><span class="badge badge-warning">Awaiting Execution</span></td>
+                        <td style="text-align:right;"><button class="btn btn-outline" style="padding:0.4rem 1rem;">Process Marks</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <!-- Exam Modal -->
+        <div class="modal-overlay" id="examModal">
+            <div class="modal">
+                <button class="modal-close" onclick="document.getElementById('examModal').classList.remove('active')">&times;</button>
+                <h3 style="margin-bottom:1.5rem;">Schedule Assessment</h3>
+                <form id="examForm">
+                    <div class="form-group"><label>Assessment Title</label><input type="text" id="eName" class="form-control" required></div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;">
+                        <div class="form-group"><label>Target Cohort</label><select id="eClass" class="form-control" required></select></div>
+                        <div class="form-group"><label>Subject</label><select id="eSubject" class="form-control"><option>Mathematics</option><option>Physics</option><option>Chemistry</option></select></div>
+                    </div>
+                    <div class="form-group"><label>Date</label><input type="date" id="eDate" class="form-control" required></div>
+                    <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1.5rem;">Publish Schedule</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+            </div>
+            
+            <button id="backToTop" onclick="EduAdmin.scrollToTop()" class="btn btn-primary btn-icon" style="position:fixed; bottom:2rem; right:2rem; width:45px; height:45px; display:none; z-index:900; border-radius:50%; box-shadow:0 10px 15px -3px rgba(0,0,0,0.3);">↑</button>
+        </main>
+    </div>
+    
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/exams.js"></script>
+</body>
+</html>

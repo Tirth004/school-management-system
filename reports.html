@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligence Reports | Elite Academy</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body style="background: var(--bg-main);">
+    <div class="mesh-bg"></div>
+    
+    <div class="main-viewport" style="margin-left: 0; padding: 4rem 2rem; max-width: 1200px; margin: 0 auto;">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+            <div>
+                <h1 style="font-family: 'Outfit'; font-size: 2.5rem; font-weight: 800;">Academic Reports</h1>
+                <p style="color: var(--text-dim);">Generated Intelligence & Data Summaries</p>
+            </div>
+            <a href="dashboard.html" class="btn-elite" style="text-decoration: none;">Dashboard Access</a>
+        </header>
+
+        <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 3rem;">
+            <div class="stat-widget">
+                <span class="stat-label">Reports Generated</span>
+                <p class="stat-value">1,240</p>
+            </div>
+            <div class="stat-widget">
+                <span class="stat-label">Data Accuracy</span>
+                <p class="stat-value">99.9%</p>
+            </div>
+            <div class="stat-widget">
+                <span class="stat-label">System Uptime</span>
+                <p class="stat-value">365d</p>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <h4 style="font-family: 'Outfit'; margin-bottom: 2rem;">Available Datasets</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                <div class="glass-card" style="background: rgba(255,255,255,0.02); border: 1px solid var(--glass-border);">
+                    <h6>Enrollment Analytics Q1</h6>
+                    <p style="font-size: 0.8rem; opacity: 0.6; margin: 0.5rem 0 1.5rem;">Full student demographic breakdown.</p>
+                    <button class="btn-elite" style="font-size: 0.75rem; background: var(--primary);">📥 Download PDF</button>
+                    <button class="btn-elite" style="font-size: 0.75rem; background: rgba(255,255,255,0.05); box-shadow: none;">View Online</button>
+                </div>
+                <div class="glass-card" style="background: rgba(255,255,255,0.02); border: 1px solid var(--glass-border);">
+                    <h6>Financial Audit 2026</h6>
+                    <p style="font-size: 0.8rem; opacity: 0.6; margin: 0.5rem 0 1.5rem;">Total revenue and expenditure ledger.</p>
+                    <button class="btn-elite" style="font-size: 0.75rem; background: var(--primary);">📥 Download PDF</button>
+                    <button class="btn-elite" style="font-size: 0.75rem; background: rgba(255,255,255,0.05); box-shadow: none;">View Online</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

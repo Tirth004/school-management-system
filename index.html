@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduAdmin International School | Excellence in Education</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-hover: #4338CA;
+            --secondary: #10B981;
+            --dark: #0F172A;
+            --light: #F8FAFC;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: var(--light); color: var(--dark); overflow-x: hidden; }
+        
+        /* Navbar */
+        .navbar { position: fixed; width: 100%; top: 0; padding: 1.5rem 4rem; display: flex; justify-content: space-between; align-items: center; z-index: 1000; transition: background 0.3s; }
+        .navbar.scrolled { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); padding: 1rem 4rem; }
+        .logo { font-size: 1.75rem; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; text-decoration: none; letter-spacing: -0.05em;}
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 600; font-size: 0.95rem; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--primary); }
+        .btn-portal { background: var(--primary); color: white; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; text-decoration: none; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.3); display:inline-flex; align-items:center; gap:0.5rem; }
+        .btn-portal:hover { background: var(--primary-hover); transform: translateY(-3px); box-shadow: 0 15px 20px -5px rgba(79, 70, 229, 0.4); }
+
+        /* Hero */
+        .hero { min-height: 100vh; display: flex; align-items: center; padding: 0 4rem; position: relative; background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%); overflow: hidden; }
+        .hero-content { max-width: 600px; z-index: 10; animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity:0; transform:translateY(30px); }
+        .hero h1 { font-size: 4.5rem; font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; color: #1e1b4b; letter-spacing:-0.03em; }
+        .hero p { font-size: 1.25rem; color: #3730a3; margin-bottom: 2.5rem; line-height: 1.6; }
+        .hero-shape { position: absolute; right: -5%; top: 10%; width: 60vw; height: 60vw; background: linear-gradient(45deg, var(--primary), var(--secondary)); border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; opacity: 0.1; animation: morph 15s ease-in-out infinite alternate; z-index: 1; }
+        .hero-img { position: absolute; right: 8%; top: 50%; transform: translateY(-50%); width: 45vw; max-width: 650px; height: 65vh; border-radius: 20px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); background: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=1200') center/cover; z-index: 5; animation: floating 6s ease-in-out infinite; }
+
+        /* Stats */
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; padding: 5rem 4rem; background: white; text-align: center; }
+        .stat-item h2 { font-size: 3.5rem; color: var(--primary); font-weight: 800; margin-bottom: 0.5rem; letter-spacing: -0.05em; }
+        .stat-item p { color: #64748b; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.875rem; }
+
+        /* Programs */
+        .programs { padding: 6rem 4rem; background: #f8fafc; }
+        .section-title { text-align: center; font-size: 2.5rem; font-weight: 800; margin-bottom: 4rem; color: var(--dark); letter-spacing: -0.02em; }
+        .prog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+        .prog-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .prog-card:hover { transform: translateY(-12px); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+        .prog-img { height: 240px; background: #e2e8f0; position:relative; overflow:hidden; }
+        .prog-img::after { content:''; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.4), transparent); }
+        .prog-content { padding: 2.5rem; }
+        .prog-content h3 { font-size: 1.5rem; margin-bottom: 1rem; color: var(--dark); font-weight:700;}
+        .prog-content p { color: #64748b; line-height: 1.7; margin-bottom: 1.5rem; }
+        .prog-link { color: var(--primary); font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; font-size:0.95rem; }
+
+        /* Setup / C2A */
+        .c2a-section { padding: 6rem 4rem; background: var(--dark); color: white; text-align: center; position:relative; overflow:hidden;}
+        .c2a-section::before { content:''; position:absolute; top:-50%; left:-20%; width:140%; height:200%; background:radial-gradient(circle, rgba(79,70,229,0.15) 0%, transparent 60%); pointer-events:none;}
+        .c2a-content { max-width:800px; margin:0 auto; position:relative; z-index:2;}
+        .c2a-content h2 { font-size:3rem; font-weight:800; margin-bottom:1.5rem; letter-spacing:-0.03em;}
+
+        /* Footer */
+        footer { background: #0b1120; color: white; padding: 5rem 4rem 2rem; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem; margin-bottom: 4rem; }
+        .foot-col h4 { font-size: 1.2rem; margin-bottom: 1.5rem; font-weight: 700; }
+        .foot-col p, .foot-col a { color: #94a3b8; text-decoration: none; line-height: 1.8; transition: color 0.2s; font-size:0.95rem;}
+        .foot-col a:hover { color: white; }
+
+        @keyframes morph { 0% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; } 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; } }
+        @keyframes floating { 0% { transform: translateY(-50%) translateY(0); } 50% { transform: translateY(-50%) translateY(20px); } 100% { transform: translateY(-50%) translateY(0); } }
+        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+        @media(max-width: 1024px) {
+            .hero h1 { font-size: 3.5rem; }
+            .hero-img { width: 40vw; }
+            .stats { grid-template-columns: repeat(2, 1fr); padding: 4rem 2rem; }
+            .prog-grid { grid-template-columns: repeat(2, 1fr); }
+            .c2a-section h2 { font-size: 2.5rem; }
+        }
+        @media(max-width: 768px) {
+            .navbar { padding: 1.5rem; }
+            .nav-links { display: none; }
+            .hero { padding: 7rem 2rem 4rem; text-align: center; }
+            .hero-content { max-width: 100%; }
+            .hero-img { display: none; }
+            .hero-shape { width: 100vw; height: 100vw; right: 0; top: 0; }
+            .prog-grid, .footer-grid { grid-template-columns: 1fr; }
+            .stats { grid-template-columns:1fr; padding: 3rem 2rem; }
+            .c2a-section { padding: 4rem 2rem; }
+        }
+    
+        /* Scroll Animations */
+        .animate-on-scroll { opacity: 0; transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .slide-up { transform: translateY(50px); }
+        .slide-right { transform: translateX(-50px); }
+        .slide-left { transform: translateX(50px); }
+        .scale-in { transform: scale(0.9); }
+        
+        .is-visible { opacity: 1; transform:translate(0) scale(1); }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">
+            <span style="font-size:2rem;">🎓</span> EduAdmin Int.
+        </a>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Academics</a></li>
+            <li><a href="#">Admissions</a></li>
+            <li><a href="#">Campus Life</a></li>
+            <li><a href="#">Contact Directory</a></li>
+        </ul>
+        <a href="login.html" class="btn-portal">Enter Portal <span>→</span></a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-shape"></div>
+        <div class="hero-img"></div>
+        <div class="hero-content">
+            <h1>Shaping the Leaders of Tomorrow.</h1>
+            <p>Experience world-class education with state-of-the-art facilities, renowned faculty, and an environment curated to foster innovation and absolute excellence.</p>
+            <div style="display: flex; gap: 1rem;">
+                <a href="#" class="btn-portal" style="padding: 1rem 2rem; font-size: 1.1rem;">Enroll Now</a>
+                <a href="#" class="btn-portal" style="padding: 1rem 2rem; font-size: 1.1rem; background: white; color: var(--primary); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);">Take a Campus Tour</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats animate-on-scroll slide-up">
+        <div class="stat-item">
+            <h2>1,200+</h2>
+            <p>Students Enrolled</p>
+        </div>
+        <div class="stat-item">
+            <h2>85+</h2>
+            <p>Expert Faculty</p>
+        </div>
+        <div class="stat-item">
+            <h2>99%</h2>
+            <p>Graduation Rate</p>
+        </div>
+        <div class="stat-item">
+            <h2>40+</h2>
+            <p>Extracurriculars</p>
+        </div>
+    </section>
+
+    <section class="programs">
+        <h2 class="section-title animate-on-scroll scale-in">Academic Architecture</h2>
+        <div class="prog-grid">
+            <div class="prog-card animate-on-scroll slide-up">
+                <div class="prog-img" style="background: url('https://images.unsplash.com/photo-1544256718-3bcf237f3974?auto=format&fit=crop&q=80&w=800') center/cover;"></div>
+                <div class="prog-content">
+                    <h3>Primary Education</h3>
+                    <p>Building a powerful foundational core in mathematics, language arts, and critical thinking skills within a highly engaging, nurturing environment.</p>
+                    <a href="#" class="prog-link">Discover Primary <span>→</span></a>
+                </div>
+            </div>
+            <div class="prog-card animate-on-scroll slide-up">
+                <div class="prog-img" style="background: url('https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&q=80&w=800') center/cover;"></div>
+                <div class="prog-content">
+                    <h3>Middle School</h3>
+                    <p>Guiding students through adolescence with challenging coursework, scientific discovery, and diverse personal development opportunities.</p>
+                    <a href="#" class="prog-link">Discover Middle <span>→</span></a>
+                </div>
+            </div>
+            <div class="prog-card animate-on-scroll slide-up">
+                <div class="prog-img" style="background: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=80&w=800') center/cover;"></div>
+                <div class="prog-content">
+                    <h3>High School Capstone</h3>
+                    <p>A rigorous college-preparatory curriculum offering AP, Masterclass, and Honors courses, running parallel with elite career counseling.</p>
+                    <a href="#" class="prog-link">Discover High <span>→</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="c2a-section">
+        <div class="c2a-content">
+            <h2>Access the Intelligence Network</h2>
+            <p style="font-size:1.25rem; color:#94a3b8; margin-bottom:2.5rem; line-height:1.6;">Faculty, students, and administration can leverage the EduAdmin SaaS platform to view real-time analytics, daily logs, and operational data.</p>
+            <a href="login.html" class="btn-portal" style="padding:1.25rem 2.5rem; font-size:1.15rem;">Launch SaaS Dashboard <span>🚀</span></a>
+        </div>
+    </section>
+
+    
+    <section class="c2a-section" id="contact" style="background:var(--light); color:var(--dark); text-align:left; padding:6rem 4rem;">
+        <div class="c2a-content" style="display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center;">
+            <div class="animate-on-scroll slide-right">
+                <h2 style="font-size:2.5rem; color:var(--primary); margin-bottom:1rem;">Get in Touch.</h2>
+                <p style="color:#64748b; font-size:1.1rem; line-height:1.6; margin-bottom:2rem;">Have questions about admissions or curriculum? Send our administrative team a direct message and we will respond within 24 hours.</p>
+                <div style="display:flex; gap:1rem; align-items:center; margin-bottom:1rem;">
+                    <span style="font-size:1.5rem;">📞</span> <span style="font-weight:600;">+1 (800) 555-0199</span>
+                </div>
+                <div style="display:flex; gap:1rem; align-items:center;">
+                    <span style="font-size:1.5rem;">✉️</span> <span style="font-weight:600;">admissions@eduadmin.saas</span>
+                </div>
+            </div>
+            <form id="publicContactForm" class="animate-on-scroll slide-left" style="background:white; padding:3rem; border-radius:20px; box-shadow:0 10px 25px -5px rgba(0,0,0,0.1);">
+                <div style="margin-bottom:1.5rem;">
+                    <label style="display:block; margin-bottom:0.5rem; font-weight:600; font-size:0.875rem;">Full Name</label>
+                    <input type="text" style="width:100%; padding:0.75rem; border:1px solid #cbd5e1; border-radius:8px; outline:none;" required>
+                </div>
+                <div style="margin-bottom:1.5rem;">
+                    <label style="display:block; margin-bottom:0.5rem; font-weight:600; font-size:0.875rem;">Email Address</label>
+                    <input type="email" style="width:100%; padding:0.75rem; border:1px solid #cbd5e1; border-radius:8px; outline:none;" required>
+                </div>
+                <div style="margin-bottom:1.5rem;">
+                    <label style="display:block; margin-bottom:0.5rem; font-weight:600; font-size:0.875rem;">Message</label>
+                    <textarea rows="4" style="width:100%; padding:0.75rem; border:1px solid #cbd5e1; border-radius:8px; outline:none;" required></textarea>
+                </div>
+                <button type="submit" class="btn-portal" style="width:100%; justify-content:center;">Send Inquiry</button>
+                <p id="contactMsg" style="display:none; color:var(--secondary); font-weight:600; text-align:center; margin-top:1rem;">Message sent successfully!</p>
+            </form>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+
+        <div class="footer-grid">
+            <div class="foot-col">
+                <a class="logo" style="margin-bottom:1.5rem; display:inline-block; color:white;">🎓 EduAdmin Int.</a>
+                <p>123 Enterprise Boulevard,<br>Innovation City, IN 40291<br>United States</p>
+                <p style="margin-top:1.5rem; color:var(--secondary); font-weight:600;">contact@eduadmin.saas<br>+1 (800) 555-0199</p>
+            </div>
+            <div class="foot-col">
+                <h4>Quick Links</h4>
+                <div style="display:flex; flex-direction:column; gap:0.75rem;">
+                    <a href="#">About the Board</a>
+                    <a href="#">Admissions Policy</a>
+                    <a href="#">Synchronized Calendar</a>
+                    <a href="#">Student Life & Ethics</a>
+                </div>
+            </div>
+            <div class="foot-col">
+                <h4>System Resources</h4>
+                <div style="display:flex; flex-direction:column; gap:0.75rem;">
+                    <a href="login.html" style="color:var(--secondary); font-weight:600;">System Administrator Login</a>
+                    <a href="login.html">Faculty Gateway</a>
+                    <a href="login.html">Parental Portal Access</a>
+                    <a href="#">Cloud IT Support</a>
+                </div>
+            </div>
+        </div>
+        <div style="text-align:center; padding-top:2.5rem; border-top:1px solid rgba(255,255,255,0.1); color:#475569; font-size:0.875rem; font-weight:500;">
+            &copy; 2026 EduAdmin International Database Systems. Built with Vanilla Logic.
+        </div>
+    </footer>
+
+    <script>
+        // Smooth Navbar Transition Logic
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                document.getElementById('navbar').classList.add('scrolled');
+            } else {
+                document.getElementById('navbar').classList.remove('scrolled');
+            }
+        });
+    
+        // Contact Form Interception
+        document.getElementById('publicContactForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.innerHTML = 'Sending...';
+            setTimeout(() => {
+                btn.style.display = 'none';
+                document.getElementById('contactMsg').style.display = 'block';
+                e.target.reset();
+            }, 1500);
+        });
+
+        // Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
